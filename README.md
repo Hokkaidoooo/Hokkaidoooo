@@ -5,7 +5,7 @@
 专注于**系统底层、服务端架构与可验证 AI 智能体（Verifiable Agents）**。  
 倾向于通过明确的抽象边界、确定性状态机与可复现的评测结果构建可靠系统。日常核心技术栈为 C++17、Python 与 Linux。
 
-[个人作品集](https://hokkaidoooo.github.io/) · [技术手记](https://hokkaidoooo.github.io/blog/) · [GitHub 仓库列表](https://github.com/Hokkaidoooo?tab=repositories) · 📍 南京
+[个人作品集](https://hokkaidoooo.github.io/) · [技术手记](https://hokkaidoooo.github.io/blog/) · [GitHub 仓库列表](https://github.com/Hokkaidoooo?tab=repositories)
 
 ---
 
@@ -33,14 +33,14 @@
 
 ---
 
-### 03 / [cs-systems-lab](https://github.com/Hokkaidoooo/cs-systems-lab) · 系统原理交互式实验室
-> 在浏览器中交互式观察 Cache 替换、x86-64 四级页表与 TCP Reno 拥塞控制。  
-> `JavaScript` `Cache` `Virtual Memory` `TCP Reno` · [👉 立即在线体验](https://hokkaidoooo.github.io/cs-systems-lab/)
+### 03 / [mrp-system](https://github.com/Hokkaidoooo/mrp-system) · 物料需求计划系统
+> 从多层 BOM 需求展开到整批结果提交，连接计算规则与数据库事务。<br>
+> `Java 8` `Struts2` `Hibernate` `MySQL` `Maven` `Tomcat`
 
-- **Cache 替换模拟**：支持直接映射、全相联与组相联；输入访问序列即可同屏对比回放 LRU 与 FIFO 的命中/失效与替换轨迹。
-- **四级页表地址翻译**：可视化分解 PML4、PDPT、PD、PT 索引与物理偏移，直观展示稀疏访问下的页表内存物理占用。
-- **TCP Reno 拥塞控制**：逐步单步模拟慢启动、拥塞避免、快速重传与快速恢复，曲线实时联动内部状态变量（cwnd / ssthresh）。
-- **文档与验证**：[操作示例与手算例核对](https://github.com/Hokkaidoooo/cs-systems-lab#第一次体验) · [源码仓库 ↗](https://github.com/Hokkaidoooo/cs-systems-lab)
+- **多层物料需求展开**：校验 BOM 图与 LLC，按拓扑顺序汇总父项需求，结合库存、提前期和批量规则计算分期净需求与计划订单。
+- **整批事务与并发控制**：在同一输入快照中读取和计算，用数据库互斥行锁串行化并发重算；提交前出现异常时回滚整批结果。
+- **明确的计算边界**：保留负期段的计划下达量与原始逾期需求；BOM 环、缺失输入、非法批量与算术溢出明确报错。
+- **文档与验证**：[计算流程与边界](https://github.com/Hokkaidoooo/mrp-system#模块与计算过程) · [MySQL 回滚与 Tomcat 部署验证](https://github.com/Hokkaidoooo/mrp-system/blob/main/docs/optimization-validation.md) · [源码仓库 ↗](https://github.com/Hokkaidoooo/mrp-system)
 
 ---
 
@@ -76,7 +76,7 @@
 
 ## 其他工程 / Other Works
 
-- [MRP 物料需求计划系统](https://github.com/Hokkaidoooo/mrp-system)：按 BOM 拓扑逐层展开需求，在单一数据库事务中替换整批计算结果，含失败回滚与并发重算验证。
+- [系统原理交互式实验室](https://github.com/Hokkaidoooo/cs-systems-lab)：在浏览器中观察 Cache 替换、x86-64 四级页表与 TCP Reno，支持 LRU/FIFO 对照与单步回放。 · [在线体验 ↗](https://hokkaidoooo.github.io/cs-systems-lab/)
 - [校园新闻门户](https://github.com/Hokkaidoooo/campus-news-portal)：Vue 2 前台 + Servlet/JSP 管理后台，统一连接池管理与登录会话控制。
 - [南京气象数据可视化](https://github.com/Hokkaidoooo/nanjing-weather-visualization)：离线校验南京 2023 年 365 天天气数据，Notebook 与脚本共用流程生成 61 张图表。
 
