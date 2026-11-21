@@ -1,3 +1,5 @@
+[**简体中文**](https://github.com/Hokkaidoooo/Hokkaidoooo/blob/main/README.md) · [English](https://github.com/Hokkaidoooo/Hokkaidoooo/blob/main/README.en.md) · [Español](https://github.com/Hokkaidoooo/Hokkaidoooo/blob/main/README.es.md) · [日本語](https://github.com/Hokkaidoooo/Hokkaidoooo/blob/main/README.ja.md)
+
 ![Hokkaido：后端架构、系统底层与可验证 Agent](assets/hero.svg)
 
 ### 关于 / About
