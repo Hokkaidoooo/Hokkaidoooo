@@ -16,9 +16,15 @@ I work on systems programming, backend services and AI agents whose answers and 
 
 **[Zhihu Column Exporter](https://github.com/Hokkaidoooo/zhihu-column-exporter/blob/main/README.en.md) · Read offline.** This Chrome extension archives columns you already have permission to read as Markdown, offline HTML and local images. It reuses your normal signed-in browser session, does not request cookie access and can retry just the chapters that failed. [Download](https://github.com/Hokkaidoooo/zhihu-column-exporter/releases/latest)
 
-**[Supply-chain risk and credit analysis](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.en.md) · Trace exposure through a network.** A Python package links financial indicators and upstream dependencies to explicit credit rules. Explore a reproducible synthetic case alongside the actual competition deliverables; the two use different data. [Sample report](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/examples/results/report.md) · [Final submission](https://github.com/Hokkaidoooo/supply-chain-risk-core/tree/main/case-studies/finals)
+**[Supply-chain risk and credit analysis](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.en.md) · Trace exposure through a network.** The project was ranked first in both the preliminary and final rounds of the Guangzhou ICBC Cup challenge. A Python package links financial indicators and upstream dependencies to explicit credit rules. Explore a reproducible synthetic case alongside the actual competition deliverables; the two use different data. [Competition notes](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [Sample report](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/examples/results/report.md) · [Final submission](https://github.com/Hokkaidoooo/supply-chain-risk-core/tree/main/case-studies/finals)
 
 **[Multibeam survey planning](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/README.en.md) · CUMCM 2023, Problem B.** Our three-person team modeled sonar coverage over a sloping seabed. The public repository keeps the original paper alongside an independent overlap check. For Problem 3, the historical 32-line plan misses a boundary; the verified 34-line candidate covers the full width. [Paper (Chinese, PDF)](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/paper/cumcm2023-b-paper.pdf)
+
+## Open-source contributions
+
+- [Kaiwu-PyTorch-Plugin #2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786), [#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787), [#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788) and [#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789): submitted fixes and regression tests for training flags, bfloat16 export, NumPy negative-stride inputs and invalid checkpoints. All four are awaiting upstream review.
+- [IvorySQL #4481](https://github.com/IvorySQL/IvorySQL/pull/4481): submitted YEAR TO MONTH interval `EXTRACT` support with regression coverage. Awaiting upstream review.
+- [mksglu/context-mode #1251](https://github.com/mksglu/context-mode/issues/1251): reported and diagnosed repeated Windows hook dependency installation and briefly visible console windows.
 
 ## More to explore
 

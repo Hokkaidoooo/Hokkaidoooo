@@ -16,9 +16,15 @@
 
 **[知乎コラムのエクスポート](https://github.com/Hokkaidoooo/zhihu-column-exporter/blob/main/README.ja.md)｜オフラインで読む。** 閲覧権限のあるコラムを Markdown、オフライン HTML、ローカル画像として保存する Chrome 拡張です。Cookie へのアクセス権限を要求せず、通常のログイン状態を使います。失敗した章だけ再取得できます。[ダウンロード](https://github.com/Hokkaidoooo/zhihu-column-exporter/releases/latest)
 
-**[サプライチェーンリスクと与信分析](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.ja.md)｜取引先を通じたリスクの波及をたどる。** 財務指標や企業間の依存関係を明示的な与信ルールと組み合わせた Python パッケージです。再現可能な合成事例と、コンテストの実際の提出物を分けて公開しています。[サンプルレポート](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/examples/results/report.md) · [決勝提出物](https://github.com/Hokkaidoooo/supply-chain-risk-core/tree/main/case-studies/finals)
+**[サプライチェーンリスクと与信分析](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.ja.md)｜取引先を通じたリスクの波及をたどる。** このプロジェクトは Guangzhou ICBC Cup の予選と決勝でともに 1 位となりました。財務指標や企業間の依存関係を明示的な与信ルールと組み合わせた Python パッケージです。再現可能な合成事例と、コンテストの実際の提出物を分けて公開しています。[結果と境界](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [サンプルレポート](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/examples/results/report.md) · [決勝提出物](https://github.com/Hokkaidoooo/supply-chain-risk-core/tree/main/case-studies/finals)
 
 **[マルチビーム測線の計画](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/README.ja.md)｜CUMCM 2023・B 問。** 3 人チームで、傾斜した海底に対するソナーの観測範囲をモデル化しました。元の論文と独立した重複率の検証を収録。第 3 問では当時の 32 本案に未測量の端部があり、再検証した 34 本案で全幅をカバーできます。[提出論文（中国語 PDF）](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/paper/cumcm2023-b-paper.pdf)
+
+## オープンソースへの貢献
+
+- [Kaiwu-PyTorch-Plugin #2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786)、[#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787)、[#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788)、[#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789)：学習フラグ、bfloat16 のエクスポート、NumPy の負の stride、無効な checkpoint に対する修正と回帰テストを提出しました。4 件とも上流のレビュー待ちです。
+- [IvorySQL #4481](https://github.com/IvorySQL/IvorySQL/pull/4481)：YEAR TO MONTH interval の `EXTRACT` 対応と回帰テストを提出しました。レビュー待ちです。
+- [mksglu/context-mode #1251](https://github.com/mksglu/context-mode/issues/1251)：Windows で hook 依存パッケージが繰り返しインストールされ、コンソールが一瞬表示される問題を報告・分析しました。
 
 ## そのほかの取り組み
 

@@ -57,8 +57,8 @@
 ---
 
 ### 05 / [supply-chain-risk-core](https://github.com/Hokkaidoooo/supply-chain-risk-core) · 产业链风险与授信核心
-> 工行杯参赛工程整理的 Python 分析包：工商财务特征、网络传导与报告复现。  
-> `Python` `NetworkX` `NumPy` `图算法` · [决赛分析成品与合成案例](https://github.com/Hokkaidoooo/supply-chain-risk-core#运行完整案例)
+> 第五届琶洲算法大赛·广州工行杯初赛与决赛双第一的参赛工程整理：工商财务特征、网络传导与报告复现。
+> `Python` `NetworkX` `NumPy` `图算法` · [比赛结果与边界](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [决赛分析成品与合成案例](https://github.com/Hokkaidoooo/supply-chain-risk-core#运行完整案例)
 
 - **图传导情景模拟**：基于 NetworkX 构建上下游依赖拓扑，计算最强路径系数连乘传导，量化关键节点断裂对终端企业的风险敞口。
 - **数据契约与规则引擎**：建立明确的数据输入校验与财务评分规则，全流程自动化复现决赛分析报告。
@@ -72,7 +72,7 @@
 
 - **坡度修正几何模型**：推导换能器开角 $2\theta=120^\circ$ 在任意坡度 $\alpha$ 下的多波束覆盖宽度与重叠率公式。
 - **约束验算与测线设计**：结合网格化海底地形，以测线总里程最短为目标建立优化模型，逐格复核 10%~20% 覆盖重叠约束。
-- **文档与验证**：[几何推导与复核代码](https://github.com/Hokkaidoooo/cumcm-2023-multibeam#结构) · [源码仓库 ↗](https://github.com/Hokkaidoooo/cumcm-2023-multibeam)
+- **文档与验证**：[几何推导与复核代码](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/docs/geometry.md) · [源码仓库 ↗](https://github.com/Hokkaidoooo/cumcm-2023-multibeam)
 
 ---
 
@@ -86,4 +86,6 @@
 
 ## 开源参与 / Open Source
 
+- [Kaiwu-PyTorch-Plugin #2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786)、[#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787)、[#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788)、[#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789)：分别提交训练标记、bfloat16 导出、NumPy 负 stride 和无效 checkpoint 的修复与回归测试，当前均待上游审阅。
+- [IvorySQL #4481](https://github.com/IvorySQL/IvorySQL/pull/4481)：提交 YEAR TO MONTH interval 的 `EXTRACT` 支持及回归覆盖，当前待上游审阅。
 - [mksglu/context-mode #1251](https://github.com/mksglu/context-mode/issues/1251)：排查并提交 Windows Hook 依赖重复安装与控制台弹窗问题报告，分析重试退避机制与 `windowsHide` 参数行为。
