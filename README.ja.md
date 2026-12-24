@@ -1,30 +1,39 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · **日本語**
 
-![Hokkaido · プロジェクトとノート](assets/hero.svg)
+# Hokkaido
 
-主に C++ と Python を使っています。Java の資材計画システム、Chrome 拡張、数理モデリングのプロジェクトもあります。ここでは、コードやテスト、元資料を確認できるものをいくつか紹介します。
+主に C++ と Python を使い、バックエンド開発・AI アプリ・実用ツールを作っています。計算機システムの原理や開発メモもブログに書いています。
 
-[作品集](https://hokkaidoooo.github.io/ja/) · [学習ノート](https://hokkaidoooo.github.io/blog/ja/) · [リポジトリ一覧](https://github.com/Hokkaidoooo?tab=repositories)
+[ポートフォリオ](https://hokkaidoooo.github.io/ja/) · [ブログ](https://hokkaidoooo.github.io/blog/ja/) · [全リポジトリ](https://github.com/Hokkaidoooo?tab=repositories)
 
 ## 主なプロジェクト
 
-**[TraceDesk](https://github.com/Hokkaidoooo/tracedesk/blob/main/README.ja.md) · カスタマーサポートのプロトタイプ。** 会話ごとに公開済み資料の版を固定し、回答から原文のページとハッシュ値をたどれます。LangGraph の二役構成を、一人の調査役だけのベースラインと比較しました。返金条件、金額、注文状態はサーバー側のルールで処理し、デモ操作には確認が必要です。 [設計](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/architecture.md) · [評価](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/validation-v0.2.md) · [v0.2.0](https://github.com/Hokkaidoooo/tracedesk/releases/tag/v0.2.0)
+**[TraceDesk](https://github.com/Hokkaidoooo/tracedesk/blob/main/README.ja.md)** — 原文トレーサビリティ付き AI カスタマーサポート試作
+会話を公開済み資料のバージョンに紐づけ、回答から該当ページと出典をたどれます。語彙・意味のハイブリッド検索と 2 役構成の LangGraph 調査フローを備え、返金条件・金額・注文状態の遷移はサーバー側のルールで制御しています。
+[設計](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/architecture.md) · [評価](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/validation-v0.2.md) · [v0.2.0](https://github.com/Hokkaidoooo/tracedesk/releases/tag/v0.2.0)
 
-**[Linux 向け C++17 HTTP サーバー](https://github.com/Hokkaidoooo/cpp-http-server/blob/main/README.ja.md) · epoll とワーカープール。** 一つの epoll スレッドがソケットを管理してリクエストを逐次解析します。ワーカーはリクエストの値を処理し、eventfd 経由で結果を返します。上限付きキューが満杯なら 503 を返します。4 論理コアの Ubuntu CI runner で hey を実行し、同時実行数 64 の GET / は毎秒 12,409 件、P50 は 4.9 ms でした。 [リクエストの流れ](https://github.com/Hokkaidoooo/cpp-http-server#结构) · [負荷テスト](https://github.com/Hokkaidoooo/cpp-http-server#性能) · [ビルドと検証](https://github.com/Hokkaidoooo/cpp-http-server#linux-构建与验证入口)
+**[cpp-http-server](https://github.com/Hokkaidoooo/cpp-http-server/blob/main/README.ja.md)** — Linux 向け C++17 HTTP サーバー
+単一の `epoll` スレッドが接続管理と逐次パースを担当し、上限付きワーカープールが処理結果を `eventfd` 経由で返します（キュー満杯時は `503`）。4 コアの Ubuntu CI runner で 64 並列 `GET /` が毎秒 12,409 件（P50 4.9 ms）。MongoDB 認証セッションと PNG アトミック保存に対応しています。
+[構成](https://github.com/Hokkaidoooo/cpp-http-server#结构) · [ベンチマーク](https://github.com/Hokkaidoooo/cpp-http-server#性能)
 
-**[サプライチェーンリスクと与信分析](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.ja.md) · Guangzhou ICBC Cup の参戦プロジェクト。** 予選と決勝の両方で 1 位でした。NetworkX で取引先の関係とリスク伝播を分析し、与信ルールに沿ってレポートを作成します。大会資料と合成デモ事例は分けて公開しています。 [大会結果と範囲](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [合成デモ](https://github.com/Hokkaidoooo/supply-chain-risk-core#运行完整案例)
+**[supply-chain-risk-core](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.ja.md)** — サプライチェーンリスク・与信分析
+第 5 回琶洲アルゴリズム大会（広州 ICBC Cup 部門）予選・決勝ともに 1 位。NetworkX で取引関係とリスク伝播経路を解析し、財務指標と与信ルールを組み合わせて複数形式のレポートを生成します。
+[大会結果](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [合成デモ](https://github.com/Hokkaidoooo/supply-chain-risk-core#运行完整案例)
 
-## その他のプロジェクト
+**[cs-systems-lab](https://github.com/Hokkaidoooo/cs-systems-lab/blob/main/README.ja.md)** — 計算機システム対話型実験室
+ブラウザー上でキャッシュ置換（同一アクセス列での LRU / FIFO 比較）、x86-64 4 段ページテーブル変換、TCP Reno 輻輳制御を動かして観察できます。
+[実験室を開く](https://hokkaidoooo.github.io/cs-systems-lab/)
 
-- [資材所要量計画](https://github.com/Hokkaidoooo/mrp-system/blob/main/README.ja.md)：多段階 BOM、在庫、リードタイム、ロット規則から期別需要を計算します。計画全体を一つのトランザクションで保存し、失敗時はロールバックします。 [計算と境界条件](https://github.com/Hokkaidoooo/mrp-system#模块与计算过程) · [データベース検証](https://github.com/Hokkaidoooo/mrp-system/blob/main/docs/optimization-validation.md)
-- [知乎コラムのオフライン保存](https://github.com/Hokkaidoooo/zhihu-column-exporter/blob/main/README.ja.md)：閲覧権限のあるコラムを Markdown、オフライン HTML、ローカル画像として保存する Chrome 拡張です。Cookie 権限を要求せず、失敗した章だけ再取得できます。 [使い方](https://github.com/Hokkaidoooo/zhihu-column-exporter#使用) · [ダウンロード](https://github.com/Hokkaidoooo/zhihu-column-exporter/releases/latest)
-- [マルチビーム測線計画](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/README.ja.md)：2023 年 CUMCM B 問のチーム作品です。独立検証では、元の 32 本案に端部の未測量領域が見つかり、確認済みの 34 本案では全幅をカバーできました。 [幾何と検証](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/docs/geometry.md) · [論文](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/paper/cumcm2023-b-paper.pdf)
-- [システム実験室](https://github.com/Hokkaidoooo/cs-systems-lab/blob/main/README.ja.md)：キャッシュ置換、x86-64 ページング、TCP Reno をステップごとに確認できます。 [実験室を開く](https://hokkaidoooo.github.io/cs-systems-lab/)
-- [学内ニュースポータル](https://github.com/Hokkaidoooo/campus-news-portal/blob/main/README.ja.md)：Vue 2 の画面と Servlet/JSP の管理バックエンド。
-- [南京の気象データ可視化](https://github.com/Hokkaidoooo/nanjing-weather-visualization/blob/main/README.ja.md)：2023 年の気象記録 365 日分から月別グラフとワードクラウドを作成しました。
+## ツール・その他のプロジェクト
 
-## オープンソースへの貢献
+- **[zhihu-column-exporter](https://github.com/Hokkaidoooo/zhihu-column-exporter/blob/main/README.ja.md)**：閲覧権限のある知乎コラムを Markdown・オフライン HTML・ローカル画像として保存する Chrome 拡張。失敗した記事だけ再試行できます。[ダウンロード](https://github.com/Hokkaidoooo/zhihu-column-exporter/releases/latest)
+- **[mubu-exporter](https://github.com/Hokkaidoooo/mubu-exporter/blob/main/README.ja.md)**：Mubu のアウトラインをフォルダー構造・表・数式・ローカル画像ごと移行しやすい Markdown へ変換する CLI。[v0.1.0](https://github.com/Hokkaidoooo/mubu-exporter/releases/tag/v0.1.0)
+- **[aistudio-paper-reader](https://github.com/Hokkaidoooo/aistudio-paper-reader/blob/main/README.ja.md)**：Google AI Studio の長文回答を読みやすく整え、選択した Q&A を Markdown に書き出す Chrome / Edge 拡張。[ダウンロード](https://github.com/Hokkaidoooo/aistudio-paper-reader/releases/latest)
+- **[mrp-system](https://github.com/Hokkaidoooo/mrp-system/blob/main/README.ja.md)**：多段階 BOM・在庫・リードタイム・ロット規則から期別需要を計算し、1 トランザクションで反映する Java / Struts2 / Hibernate 授業課題システム。[計算仕様](https://github.com/Hokkaidoooo/mrp-system#模块与计算过程)
+- **[cumcm-2023-multibeam](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/README.ja.md)**：2023 年 CUMCM B 問チーム作品。事後の独立検証で元の 32 本案の端部漏れを見つけ、全幅を覆う 34 本案を確認しました。[幾何検証](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/docs/geometry.md) · [論文](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/paper/cumcm2023-b-paper.pdf)
 
-- [Kaiwu-PyTorch-Plugin #2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786)、[#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787)、[#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788)、[#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789)：学習フラグ、bfloat16 出力、NumPy の負の stride、無効な checkpoint の修正と回帰テストです。4 件ともレビュー待ちです。
-- [IvorySQL #4481](https://github.com/IvorySQL/IvorySQL/pull/4481)：YEAR TO MONTH interval の EXTRACT 対応と回帰テストを提出しました。レビュー待ちです。
-- [mksglu/context-mode #1251](https://github.com/mksglu/context-mode/issues/1251)：Windows で hook の依存パッケージが繰り返しインストールされ、コンソールが一瞬表示される問題を報告しました。
+## オープンソース貢献
+
+- **Kaiwu-PyTorch-Plugin**：[#2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786)・[#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787)・[#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788)・[#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789) — 学習フラグ、bfloat16 出力、NumPy 負 stride、無効 checkpoint の修正と回帰テスト（PR レビュー待ち）
+- **IvorySQL**：[#4481](https://github.com/IvorySQL/IvorySQL/pull/4481) — `YEAR TO MONTH` interval の `EXTRACT` 対応と回帰テスト（PR レビュー待ち）
+- **mksglu/context-mode**：[#1251](https://github.com/mksglu/context-mode/issues/1251) — Windows で hook 依存パッケージが重複インストールされコンソールが一瞬表示される問題を報告

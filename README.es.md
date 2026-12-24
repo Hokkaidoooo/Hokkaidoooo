@@ -1,30 +1,39 @@
 [简体中文](README.md) · [English](README.en.md) · **Español** · [日本語](README.ja.md)
 
-![Hokkaido · proyectos y apuntes](assets/hero.svg)
+# Hokkaido
 
-Trabajo sobre todo con C++ y Python. En mis repositorios también hay un sistema Java de planificación, una extensión de Chrome y proyectos de modelización. Aquí presento algunos con enlaces al código, las pruebas o el material original.
+Trabajo principalmente con C++ y Python en servicios backend, aplicaciones de IA y herramientas prácticas, además de apuntes sobre sistemas informáticos y notas de proyectos.
 
-[Portafolio](https://hokkaidoooo.github.io/es/) · [Apuntes](https://hokkaidoooo.github.io/blog/es/) · [Todos los repositorios](https://github.com/Hokkaidoooo?tab=repositories)
+[Portafolio](https://hokkaidoooo.github.io/es/) · [Blog](https://hokkaidoooo.github.io/blog/es/) · [Todos los repositorios](https://github.com/Hokkaidoooo?tab=repositories)
 
 ## Proyectos destacados
 
-**[TraceDesk](https://github.com/Hokkaidoooo/tracedesk/blob/main/README.es.md) · Prototipo de atención al cliente.** Cada conversación queda asociada a una versión publicada de las fuentes, y las respuestas pueden remitir a una página y a la huella del documento. Comparé un flujo de dos roles en LangGraph con una línea base de un solo investigador. El servidor calcula la elegibilidad, el importe y el estado de un reembolso; las operaciones de demostración requieren confirmación. [Arquitectura](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/architecture.md) · [Evaluación](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/validation-v0.2.md) · [v0.2.0](https://github.com/Hokkaidoooo/tracedesk/releases/tag/v0.2.0)
+**[TraceDesk](https://github.com/Hokkaidoooo/tracedesk/blob/main/README.es.md)** — Prototipo de soporte con IA y trazabilidad de fuentes
+Cada conversación queda vinculada a una versión publicada de los documentos para remitir cada respuesta a su página y origen exactos. Combina búsqueda léxica y semántica con un flujo LangGraph de dos roles; la elegibilidad, los importes y los estados de reembolso se resuelven mediante reglas en el servidor.
+[Arquitectura](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/architecture.md) · [Evaluación](https://github.com/Hokkaidoooo/tracedesk/blob/main/docs/validation-v0.2.md) · [v0.2.0](https://github.com/Hokkaidoooo/tracedesk/releases/tag/v0.2.0)
 
-**[Servidor HTTP para Linux en C++17](https://github.com/Hokkaidoooo/cpp-http-server/blob/main/README.es.md) · epoll y grupo de hilos.** Un hilo epoll conserva los sockets y analiza las peticiones de forma incremental. Los trabajadores procesan los datos de cada petición y devuelven el resultado mediante eventfd; si se llena la cola acotada, el servidor responde con 503. En el runner Ubuntu de CI, con cuatro núcleos lógicos, hey midió 12.409 peticiones/s con concurrencia 64 y P50 de 4,9 ms. [Flujo de peticiones](https://github.com/Hokkaidoooo/cpp-http-server#结构) · [Pruebas de carga](https://github.com/Hokkaidoooo/cpp-http-server#性能) · [Compilación y pruebas](https://github.com/Hokkaidoooo/cpp-http-server#linux-构建与验证入口)
+**[cpp-http-server](https://github.com/Hokkaidoooo/cpp-http-server/blob/main/README.es.md)** — Servidor HTTP para Linux en C++17
+Un único hilo `epoll` gestiona las conexiones y analiza las peticiones de forma incremental; un grupo de hilos acotado procesa la lógica y devuelve respuestas mediante `eventfd` (responde `503` si la cola se llena). Alcanzó 12.409 peticiones/s en `GET /` (P50 de 4,9 ms) con concurrencia 64 en un runner CI Ubuntu de 4 núcleos, con sesiones en MongoDB y almacenamiento atómico de PNG.
+[Arquitectura](https://github.com/Hokkaidoooo/cpp-http-server#结构) · [Pruebas de carga](https://github.com/Hokkaidoooo/cpp-http-server#性能)
 
-**[Riesgo en cadenas de suministro y análisis crediticio](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.es.md) · Proyecto de la Guangzhou ICBC Cup.** Primer puesto en la fase preliminar y en la final. El proyecto usa NetworkX para analizar relaciones entre proveedores y propagación del riesgo, y aplica reglas de crédito explícitas para generar informes. El material del concurso está separado del caso sintético de demostración. [Resultados y alcance](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [Caso sintético](https://github.com/Hokkaidoooo/supply-chain-risk-core#运行完整案例)
+**[supply-chain-risk-core](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/README.es.md)** — Riesgo en cadenas de suministro y análisis crediticio
+Primer puesto en la fase preliminar y en la final del 5.º Concurso de Algoritmos de Pazhou (categoría Guangzhou ICBC Cup). Usa NetworkX para modelar relaciones entre proveedores y propagación del riesgo, combinando indicadores financieros y reglas crediticias para generar informes en varios formatos.
+[Resultados](https://github.com/Hokkaidoooo/supply-chain-risk-core/blob/main/docs/competition.md) · [Demo sintética](https://github.com/Hokkaidoooo/supply-chain-risk-core#运行完整案例)
 
-## Más proyectos
+**[cs-systems-lab](https://github.com/Hokkaidoooo/cs-systems-lab/blob/main/README.es.md)** — Laboratorio interactivo de sistemas informáticos
+Permite explorar en el navegador el reemplazo de caché (comparando LRU y FIFO sobre la misma secuencia), la paginación x86-64 de cuatro niveles y el control de congestión TCP Reno.
+[Abrir laboratorio](https://hokkaidoooo.github.io/cs-systems-lab/)
 
-- [Planificación de necesidades de materiales](https://github.com/Hokkaidoooo/mrp-system/blob/main/README.es.md): calcula necesidades por período a partir de una lista de materiales multinivel, inventario, plazos y reglas de lote. Cada plan se guarda en una transacción y se revierte si hay un error. [Cálculo y límites](https://github.com/Hokkaidoooo/mrp-system#模块与计算过程) · [Pruebas de base de datos](https://github.com/Hokkaidoooo/mrp-system/blob/main/docs/optimization-validation.md)
-- [Exportador de columnas de Zhihu](https://github.com/Hokkaidoooo/zhihu-column-exporter/blob/main/README.es.md): guarda las columnas que ya tienes permiso para leer como Markdown, HTML sin conexión e imágenes locales. No solicita acceso a cookies y permite reintentar capítulos concretos. [Uso](https://github.com/Hokkaidoooo/zhihu-column-exporter#使用) · [Descarga](https://github.com/Hokkaidoooo/zhihu-column-exporter/releases/latest)
-- [Planificación de levantamientos multihaz](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/README.es.md): trabajo de nuestro equipo para el problema B del CUMCM 2023. Una revisión independiente detectó un borde sin cubrir en el plan original de 32 líneas; una alternativa verificada de 34 cubre toda la anchura. [Geometría y comprobaciones](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/docs/geometry.md) · [Artículo del concurso](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/paper/cumcm2023-b-paper.pdf)
-- [Laboratorio de sistemas](https://github.com/Hokkaidoooo/cs-systems-lab/blob/main/README.es.md): permite recorrer el reemplazo de caché, la paginación x86-64 y TCP Reno. [Abrir el laboratorio](https://hokkaidoooo.github.io/cs-systems-lab/)
-- [Portal de noticias universitarias](https://github.com/Hokkaidoooo/campus-news-portal/blob/main/README.es.md): frontend Vue 2 y panel de administración Servlet/JSP.
-- [El tiempo en Nankín](https://github.com/Hokkaidoooo/nanjing-weather-visualization/blob/main/README.es.md): gráficos mensuales y nube de palabras a partir de 365 registros de 2023.
+## Herramientas y otros proyectos
+
+- **[zhihu-column-exporter](https://github.com/Hokkaidoooo/zhihu-column-exporter/blob/main/README.es.md)**: extensión de Chrome para exportar columnas accesibles de Zhihu a Markdown, HTML sin conexión e imágenes locales con reintento por capítulo. [Descargar](https://github.com/Hokkaidoooo/zhihu-column-exporter/releases/latest)
+- **[mubu-exporter](https://github.com/Hokkaidoooo/mubu-exporter/blob/main/README.es.md)**: convierte esquemas de Mubu en Markdown portable conservando carpetas, tablas, fórmulas e imágenes locales. [v0.1.0](https://github.com/Hokkaidoooo/mubu-exporter/releases/tag/v0.1.0)
+- **[aistudio-paper-reader](https://github.com/Hokkaidoooo/aistudio-paper-reader/blob/main/README.es.md)**: extensión de Chrome/Edge que mejora la lectura de respuestas largas en Google AI Studio y exporta pares seleccionados a Markdown. [Descargar](https://github.com/Hokkaidoooo/aistudio-paper-reader/releases/latest)
+- **[mrp-system](https://github.com/Hokkaidoooo/mrp-system/blob/main/README.es.md)**: proyecto académico en Java / Struts2 / Hibernate que calcula necesidades por período a partir de BOM multinivel, inventario, plazos y reglas de lote en una única transacción. [Notas de cálculo](https://github.com/Hokkaidoooo/mrp-system#模块与计算过程)
+- **[cumcm-2023-multibeam](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/README.es.md)**: proyecto en equipo para el problema B del CUMCM 2023; una verificación posterior detectó un hueco en el borde del plan original de 32 líneas y validó una solución de 34 líneas con cobertura completa. [Geometría](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/docs/geometry.md) · [Artículo](https://github.com/Hokkaidoooo/cumcm-2023-multibeam/blob/main/paper/cumcm2023-b-paper.pdf)
 
 ## Contribuciones de código abierto
 
-- [Kaiwu-PyTorch-Plugin #2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786), [#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787), [#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788) y [#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789): correcciones y pruebas para marcas de entrenamiento, exportación bfloat16, strides negativos de NumPy y checkpoints inválidos. Los cuatro esperan revisión.
-- [IvorySQL #4481](https://github.com/IvorySQL/IvorySQL/pull/4481): soporte de EXTRACT para intervalos YEAR TO MONTH con pruebas de regresión. Pendiente de revisión.
-- [mksglu/context-mode #1251](https://github.com/mksglu/context-mode/issues/1251): informe sobre instalaciones repetidas de dependencias de hooks en Windows y ventanas de consola visibles brevemente.
+- **Kaiwu-PyTorch-Plugin**: [#2786](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2786), [#2787](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2787), [#2788](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2788), [#2789](https://github.com/qboson/kaiwu-pytorch-plugin/pull/2789) — correcciones y pruebas de regresión para marcas de entrenamiento, exportación bfloat16, strides negativos de NumPy y checkpoints inválidos (PR abiertos)
+- **IvorySQL**: [#4481](https://github.com/IvorySQL/IvorySQL/pull/4481) — soporte de `EXTRACT` para intervalos `YEAR TO MONTH` con pruebas de regresión (PR abierto)
+- **mksglu/context-mode**: [#1251](https://github.com/mksglu/context-mode/issues/1251) — informe sobre instalaciones repetidas de dependencias de hooks en Windows y destellos breves de consola
